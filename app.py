@@ -1,19 +1,29 @@
+import matplotlib.pyplot as plt
+import numpy as np
 import streamlit as st
 
-st.title("🔒 Verificação de Senha")
-st.write(
-    "Digite a senha abaixo para ver se você consegue acessar o programa!"
+st.set_page_config(page_title="Para você ❤️", page_centered=True)
+
+st.title("❤️")
+
+# Equação paramétrica clássica do coração
+t = np.linspace(0, 2 * np.pi, 400)
+x = 16 * np.sin(t) ** 3
+y = (
+    13 * np.cos(t)
+    - 5 * np.cos(2 * t)
+    - 2 * np.cos(3 * t)
+    - np.cos(4 * t)
 )
 
-# Caixa de texto que esconde os caracteres como senha de verdade
-senha = st.text_input("Digite sua senha:", type="password")
+fig, ax = plt.subplots(figsize=(5, 5))
+ax.fill(x, y, color="red")
+ax.set_aspect("equal")
+ax.axis("off")
+fig.patch.set_alpha(0.0)
 
-# Botão para enviar
-if st.button("Verificar Senha"):
-  if senha == "pipoca doce":
-    st.success("Acertouuu, você acessou o meu coração, amor. Eu te amo mil milhões, coração")
-    st.balloons()  # Um efeito legal na tela
-    # Aqui você coloca o resto do seu programa
-    st.write("O programa continua rodando aqui...")
-  else:
-    st.error("❌ Senha incorreta! Tente novamente.")
+st.pyplot(fig, transparent=True)
+st.markdown(
+    "<h3 style='text-align: center;'>Eu te amo mil milhões</h3>",
+    unsafe_allow_html=True,
+)
